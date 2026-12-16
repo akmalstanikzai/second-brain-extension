@@ -24,13 +24,50 @@ const LANG_OPTS = {
   expectedOutputs: [{ type: "text", languages: ["en"] }],
 };
 
-export async function aiAvailability(): Promise<Availability> {
-  if (!globalThis.LanguageModel) return "unavailable";
+// On unsupported hardware, Chrome logs a warning ("…not an execution config
+// available…") on every availability() call, which then shows up on the
+// extension's Errors page. So an "unavailable" result is remembered for a week,
+// and re-checked sooner if Chrome is updated (new hardware support may arrive).
+const RECHECK_MS = 7 * 86_400_000;
+const CACHE_KEY = "aiAvailability";
+let cached: Promise<Availability> | null = null;
+
+async function checkAvailability(): Promise<Availability> {
+  const LM = globalThis.LanguageModel;
+  if (!LM) return "unavailable";
+  const browser = navigator.userAgent.match(/Chrome\/(\d+)/)?.[1] ?? "?";
   try {
-    return await globalThis.LanguageModel.availability(LANG_OPTS);
+    const saved = (await chrome.storage.local.get(CACHE_KEY))[CACHE_KEY] as
+      | { result: Availability; browser: string; at: number }
+      | undefined;
+    if (saved?.result === "unavailable" && saved.browser === browser && Date.now() - saved.at < RECHECK_MS) {
+      return "unavailable";
+    }
   } catch {
-    return "unavailable";
+    /* storage unavailable: just ask Chrome */
   }
+  let result: Availability;
+  try {
+    result = await LM.availability(LANG_OPTS);
+  } catch {
+    result = "unavailable";
+  }
+  if (result === "unavailable") {
+    await chrome.storage.local.set({ [CACHE_KEY]: { result, browser, at: Date.now() } }).catch(() => {});
+  } else {
+    await chrome.storage.local.remove(CACHE_KEY).catch(() => {});
+  }
+  return result;
+}
+
+/** Asks Chrome at most once per side-panel session (and rarely across sessions). */
+export function aiAvailability(): Promise<Availability> {
+  cached ??= checkAvailability();
+  // "downloadable"/"downloading" can change while the panel is open — re-ask next time
+  cached.then((a) => {
+    if (a === "downloadable" || a === "downloading") cached = null;
+  });
+  return cached;
 }
 
 const SYSTEM_PROMPT = `You answer questions using ONLY the numbered sources from the user's own browsing history.

@@ -3,6 +3,8 @@
 //   chunks — text passages + their embedding vectors, indexed by pageId
 import type { ChunkRecord, PageRecord } from "./messages";
 
+// Internal name kept from the project's original working title: renaming it
+// would orphan data already saved by existing installs.
 const DB_NAME = "second-brain";
 const DB_VERSION = 1;
 

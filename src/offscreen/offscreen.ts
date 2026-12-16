@@ -31,7 +31,7 @@ function ensureLoaded(): Promise<void> {
     const [pages, chunks] = await Promise.all([db.allPages(), db.allChunks()]);
     pageCache = new Map(pages.map((p) => [p.id, p]));
     for (const c of chunks) index.add({ id: c.id, pageId: c.pageId, text: c.text }, c.vector);
-    console.info(`[second-brain] loaded ${chunks.length} chunks / ${pages.length} pages in ${Math.round(performance.now() - t0)} ms`);
+    console.info(`[readback] loaded ${chunks.length} chunks / ${pages.length} pages in ${Math.round(performance.now() - t0)} ms`);
   })();
   return loaded;
 }
@@ -242,7 +242,7 @@ chrome.runtime.onMessage.addListener((msg: OffscreenRequest, _sender, sendRespon
   handle(msg).then(
     (data) => sendResponse({ ok: true, data } satisfies Response),
     (err: unknown) => {
-      console.error("[second-brain]", err);
+      console.error("[readback]", err);
       sendResponse({ ok: false, error: err instanceof Error ? err.message : String(err) } satisfies Response);
     },
   );

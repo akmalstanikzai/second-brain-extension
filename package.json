@@ -1,5 +1,5 @@
 {
-  "name": "second-brain-extension",
+  "name": "readback-extension",
   "version": "0.1.0",
   "private": true,
   "description": "Chrome extension: on-device semantic search and RAG over your browsing history.",
@@ -11,7 +11,7 @@
     "dev": "node scripts/build.mjs --watch",
     "test": "esbuild test/core.test.ts --bundle --platform=node --format=esm --outfile=.test/core.test.mjs --log-level=warning && node --test .test/core.test.mjs",
     "typecheck": "tsc --noEmit",
-    "package": "npm run build && cd dist && zip -qr ../second-brain.zip . && echo 'created second-brain.zip'"
+    "package": "npm run build && cd dist && zip -qr ../readback.zip . && echo 'created readback.zip'"
   },
   "dependencies": {
     "@huggingface/transformers": "4.3.2",

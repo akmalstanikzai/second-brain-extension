@@ -64,7 +64,11 @@ function renderHit(hit: SearchHit, query: string, num?: number): HTMLLIElement {
   li.querySelector(".host")!.textContent = hit.page.siteName || hostnameOf(hit.page.url);
   li.querySelector(".when")!.textContent = timeAgo(hit.page.lastVisited);
   li.querySelector(".score")!.textContent = `${Math.round(Math.min(1, hit.score) * 100)}%`;
-  li.querySelector(".passage")!.innerHTML = highlight(hit.passages[0]?.text ?? "", query);
+  // The indexer prepends "Title. " to a page's first passage (helps title search);
+  // the title is already shown above, so drop it from the preview.
+  const passage = hit.passages[0]?.text ?? "";
+  const prefix = `${hit.page.title}. `;
+  li.querySelector(".passage")!.innerHTML = highlight(passage.startsWith(prefix) ? passage.slice(prefix.length) : passage, query);
   return li;
 }
 
@@ -306,7 +310,7 @@ $("#export").addEventListener("click", async () => {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `second-brain-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `readback-${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });

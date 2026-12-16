@@ -1,13 +1,13 @@
 <p align="center"><img src="public/icons/icon128.png" width="72" alt="" /></p>
 
-<h1 align="center">Second Brain</h1>
+<h1 align="center">ReadBack</h1>
 
 <p align="center"><b>Semantic search over everything you've read, running 100% in your browser.</b><br/>
 No servers · No API keys · No tracking · Works offline</p>
 
 ---
 
-You read hundreds of articles, docs and threads, and then can't find *that one page* again because you only remember what it was **about**, not its title. Second Brain quietly indexes the pages you actually read and lets you search them by meaning:
+You read hundreds of articles, docs and threads, and then can't find *that one page* again because you only remember what it was **about**, not its title. ReadBack quietly indexes the pages you actually read and lets you search them by meaning:
 
 > *"that post about why Postgres uses MVCC instead of locks"* → finds it, even though those words never appear in its title.
 

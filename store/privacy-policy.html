@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy Policy · ReadBack</title>
+<style>
+  :root { --bg:#fbfbfd; --text:#17171c; --muted:#6b6b78; --accent:#6d5dfc; --soft:#efedff; --border:#e6e6ee; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#131318; --text:#ececf1; --muted:#9a9aa8; --accent:#8f83ff; --soft:#26233f; --border:#2c2c36; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
+  header { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+  header svg { width:40px; height:40px; flex:none; }
+  h1 { font-size: 28px; margin: 0; line-height:1.2; }
+  .updated { color: var(--muted); font-size: 14px; margin: 4px 0 28px; }
+  .summary { background: var(--soft); border-radius: 12px; padding: 16px 18px; margin-bottom: 32px; }
+  h2 { font-size: 19px; margin: 36px 0 8px; }
+  ul { padding-left: 22px; }
+  li { margin: 4px 0; }
+  code { font-size: 14px; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  a { color: var(--accent); }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg viewBox="0 0 128 128" aria-hidden="true"><rect x="4" y="4" width="120" height="120" rx="28" fill="#6d5dfc"/><g stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"><line x1="40" y1="44" x2="78" y2="36"/><line x1="40" y1="44" x2="50" y2="86"/><line x1="78" y1="36" x2="88" y2="76"/><line x1="50" y1="86" x2="88" y2="76"/><line x1="40" y1="44" x2="88" y2="76"/></g><g fill="#fff"><circle cx="40" cy="44" r="12"/><circle cx="78" cy="36" r="9"/><circle cx="50" cy="86" r="9"/><circle cx="88" cy="76" r="12"/></g></svg>
+    <h1>Privacy Policy: ReadBack</h1>
+  </header>
+  <p class="updated">Last updated: December 17, 2026</p>
+
+  <p class="summary"><strong>In short:</strong> everything stays on your computer. The extension has no servers, makes no network requests, and never shares your data with anyone, including the developer.</p>
+
+  <p>ReadBack is a Chrome extension that lets you search, by meaning, the web pages you have read. This policy explains what data it handles and where that data goes.</p>
+
+  <h2>What the extension handles</h2>
+  <p>When you have kept a web page open and visible for a few seconds, the extension reads that page and saves on your device:</p>
+  <ul>
+    <li>the page's title, address (URL) and site name</li>
+    <li>the main article text, split into short passages</li>
+    <li>numeric "embeddings" of those passages, which make search by meaning possible</li>
+    <li>when you visited the page and how many times</li>
+  </ul>
+  <p>It also saves your settings (pause switch, reading time, minimum page length, blocked sites).</p>
+
+  <h2>What it never handles</h2>
+  <p>The extension never reads or saves:</p>
+  <ul>
+    <li>incognito tabs</li>
+    <li>pages that contain password or credit-card fields</li>
+    <li>websites on your block list. Several are blocked by default, such as Gmail and Outlook, and you can add more in Settings.</li>
+  </ul>
+
+  <h2>Where your data is stored</h2>
+  <p>All data is stored <strong>only on your device</strong>, inside your browser's local storage (IndexedDB and <code>chrome.storage.local</code>).</p>
+
+  <h2>Who your data is shared with</h2>
+  <p><strong>No one.</strong> The extension:</p>
+  <ul>
+    <li>makes <strong>no network requests</strong>. The AI model and all code are bundled inside the extension.</li>
+    <li>has <strong>no servers</strong>, accounts, analytics, advertising or tracking</li>
+    <li>does <strong>not sell, transfer or share</strong> any data with the developer or with any third party</li>
+  </ul>
+  <p>On computers that support it, the <strong>Ask</strong> feature may use Chrome's built-in on-device AI (Gemini Nano). That model is provided by Chrome and also runs locally on your device. The extension does not send your data anywhere for this.</p>
+
+  <h2>Your control over your data</h2>
+  <p>In the extension's Settings tab you can:</p>
+  <ul>
+    <li>pause saving new pages at any time</li>
+    <li>delete any single page, or delete everything</li>
+    <li>export all your data as a JSON file</li>
+  </ul>
+  <p><strong>Uninstalling the extension permanently deletes all of its data.</strong></p>
+
+  <h2>Children</h2>
+  <p>The extension is not directed at children under 13 and collects no personal information from anyone.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes, the new version will be published at this same address with an updated date. Any change that affects how data is handled will be described in the extension's release notes.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy: <a href="mailto:YOUR-EMAIL">YOUR-EMAIL</a></p>
+
+  <footer>ReadBack · Chrome extension · on-device semantic search</footer>
+</main>
+</body>
+</html>
