@@ -1,0 +1,1 @@
+{ "name": "empty-stub", "version": "0.0.0", "description": "Placeholder for Node-only native deps (onnxruntime-node, sharp) that the browser build never loads.", "main": "index.js" }

@@ -1,0 +1,29 @@
+{
+  "name": "second-brain-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension: on-device semantic search and RAG over your browsing history.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "fetch-model": "node --dns-result-order=ipv4first scripts/fetch-model.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "test": "esbuild test/core.test.ts --bundle --platform=node --format=esm --outfile=.test/core.test.mjs --log-level=warning && node --test .test/core.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run build && cd dist && zip -qr ../second-brain.zip . && echo 'created second-brain.zip'"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2",
+    "@mozilla/readability": "0.6.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.3.10",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  },
+  "overrides": {
+    "onnxruntime-node": "file:./stubs/empty",
+    "sharp": "file:./stubs/empty"
+  }
+}

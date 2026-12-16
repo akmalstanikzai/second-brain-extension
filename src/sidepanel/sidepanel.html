@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Second Brain</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" width="22" height="22" />
+        <span>Second Brain</span>
+      </div>
+      <div class="status" id="status" title="Pages and passages indexed on this device">…</div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" class="tab active" data-tab="search" aria-selected="true">Search</button>
+      <button role="tab" class="tab" data-tab="ask" aria-selected="false">Ask</button>
+      <button role="tab" class="tab" data-tab="library" aria-selected="false">Library</button>
+      <button role="tab" class="tab" data-tab="settings" aria-selected="false">Settings</button>
+    </nav>
+
+    <main>
+      <!-- SEARCH -->
+      <section class="panel active" id="panel-search" role="tabpanel">
+        <form class="searchbox" id="search-form">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input id="search-input" type="search" placeholder="Describe what you remember reading…" autocomplete="off" autofocus />
+        </form>
+        <div class="meta" id="search-meta"></div>
+        <ol class="results" id="search-results"></ol>
+        <div class="empty" id="search-empty">
+          <p class="big">Search by meaning, not keywords.</p>
+          <p>Try <button class="chip" data-q="that article about how databases store indexes">how databases store indexes</button>
+            <button class="chip" data-q="tips for writing a good resume">resume tips</button>
+            <button class="chip" data-q="rust memory safety without garbage collection">rust memory safety</button></p>
+          <p class="muted">Pages are indexed automatically after you've been reading them for a few seconds. Everything stays on this device.</p>
+        </div>
+      </section>
+
+      <!-- ASK -->
+      <section class="panel" id="panel-ask" role="tabpanel">
+        <form class="searchbox" id="ask-form">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.1 5.4L19.5 10l-5.4 2.1L12 17.5l-2.1-5.4L4.5 10l5.4-1.6z" /></svg>
+          <input id="ask-input" type="text" placeholder="Ask a question about what you've read…" autocomplete="off" />
+        </form>
+        <div class="notice" id="ai-notice" hidden></div>
+        <article class="answer" id="answer" hidden></article>
+        <ol class="sources" id="sources"></ol>
+      </section>
+
+      <!-- LIBRARY -->
+      <section class="panel" id="panel-library" role="tabpanel">
+        <ul class="library" id="library"></ul>
+        <button class="btn ghost wide" id="library-more" hidden>Load more</button>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="panel" id="panel-settings" role="tabpanel">
+        <label class="row switch">
+          <span><strong>Pause indexing</strong><small>Stop capturing new pages</small></span>
+          <input type="checkbox" id="set-paused" />
+        </label>
+        <label class="row">
+          <span><strong>Reading time before indexing</strong><small>Seconds a tab must be visible</small></span>
+          <input type="number" id="set-dwell" min="0" max="120" step="1" />
+        </label>
+        <label class="row">
+          <span><strong>Minimum words</strong><small>Skip short pages and app screens</small></span>
+          <input type="number" id="set-minwords" min="0" max="5000" step="10" />
+        </label>
+        <label class="col">
+          <span><strong>Never index these sites</strong><small>One domain per line; subdomains included</small></span>
+          <textarea id="set-excluded" rows="7" spellcheck="false"></textarea>
+        </label>
+        <div class="actions">
+          <button class="btn" id="save-settings">Save settings</button>
+          <span class="saved" id="saved" hidden>Saved ✓</span>
+        </div>
+
+        <h3>Your data</h3>
+        <p class="muted">Stored in this browser's IndexedDB. Nothing is sent to any server. Incognito tabs and pages with password or card fields are never indexed.</p>
+        <div class="actions">
+          <button class="btn ghost" id="export">Export JSON</button>
+          <button class="btn danger" id="clear">Delete everything</button>
+        </div>
+        <p class="muted small" id="storage"></p>
+      </section>
+    </main>
+
+    <template id="result-tpl">
+      <li class="result">
+        <a class="title" target="_blank" rel="noopener"></a>
+        <div class="url"><img class="fav" alt="" width="14" height="14" /><span class="host"></span><span class="dot">·</span><span class="when"></span><span class="score"></span></div>
+        <p class="passage"></p>
+      </li>
+    </template>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>
